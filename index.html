@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaaSify - Premium SaaS Landing Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Reset & Base */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+body { background:#f4f6fc; color:#333; overflow-x:hidden; scroll-behavior:smooth; }
+a { text-decoration:none; color:inherit; }
+
+/* Header */
+header { display:flex; justify-content:space-between; align-items:center; padding:20px 5%; position:sticky; top:0; z-index:1000; background:rgba(255,255,255,0.95); backdrop-filter:blur(8px); box-shadow:0 4px 15px rgba(0,0,0,0.05); }
+header .logo { font-weight:700; font-size:28px; color:#4f46e5; }
+header nav a { margin:0 18px; font-weight:500; transition:0.3s; }
+header nav a:hover { color:#4f46e5; }
+header .cta-btn { background:#4f46e5; color:#fff; padding:10px 25px; border-radius:10px; transition:0.3s; box-shadow:0 5px 20px rgba(79,70,229,0.3);}
+header .cta-btn:hover { transform:translateY(-3px); background:#3730a3; }
+
+/* Hero */
+.hero { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; height:100vh; padding:0 20px; background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat; overflow:hidden; }
+.hero::before { content:""; position:absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(135deg, rgba(79,70,229,0.7), rgba(118,75,162,0.7)); z-index:0; }
+.hero h1 { font-size:4rem; font-weight:700; color:#fff; margin-bottom:20px; z-index:1; animation:fadeUp 1s ease forwards; }
+.hero p { font-size:1.4rem; color:#fff; max-width:650px; margin-bottom:40px; z-index:1; opacity:0; animation:fadeUp 1s 0.3s ease forwards; }
+.btn-group { display:flex; gap:20px; z-index:1; }
+.btn-group button { padding:14px 30px; border:none; border-radius:12px; font-weight:600; cursor:pointer; transition:0.3s; }
+.btn-primary { background:#fff; color:#4f46e5; box-shadow:0 5px 20px rgba(255,255,255,0.3); }
+.btn-primary:hover { transform:scale(1.1); box-shadow:0 10px 30px rgba(255,255,255,0.5); }
+.btn-secondary { background:rgba(255,255,255,0.2); color:#fff; }
+.btn-secondary:hover { transform:scale(1.1); }
+
+/* Floating shapes */
+.shape { position:absolute; border-radius:50%; opacity:0.3; animation:float 6s ease-in-out infinite; }
+.shape1 { width:100px; height:100px; background:#fff; top:20%; left:10%; animation-delay:0s; }
+.shape2 { width:150px; height:150px; background:#4f46e5; top:60%; left:70%; animation-delay:2s; }
+.shape3 { width:80px; height:80px; background:#fff; top:40%; left:50%; animation-delay:4s; }
+
+@keyframes float {
+  0% { transform:translateY(0px) translateX(0px);}
+  50% { transform:translateY(-20px) translateX(10px);}
+  100% { transform:translateY(0px) translateX(0px);}
+}
+
+/* Animations */
+@keyframes fadeUp {0%{opacity:0; transform:translateY(20px);} 100%{opacity:1; transform:translateY(0);}}
+
+/* Features */
+.features { display:flex; flex-wrap:wrap; justify-content:center; padding:100px 5%; gap:30px; }
+.feature-card { background:#fff; padding:35px; border-radius:16px; flex:1 1 250px; max-width:320px; text-align:center; box-shadow:0 15px 30px rgba(0,0,0,0.08); transition:0.5s; opacity:0; transform:translateY(30px);}
+.feature-card.visible { opacity:1; transform:translateY(0);}
+.feature-card:hover { transform:translateY(-15px); box-shadow:0 20px 40px rgba(0,0,0,0.12);}
+.feature-card h3 { margin:20px 0 10px; color:#4f46e5; }
+.feature-card p { font-size:15px; color:#555; }
+
+/* Testimonials */
+.testimonials { background:#f4f6fc; padding:100px 5%; text-align:center; position:relative; overflow:hidden; }
+.testimonials h2 { font-size:2.8rem; margin-bottom:50px; color:#4f46e5; }
+.testimonial-slider { display:flex; gap:30px; overflow-x:auto; scroll-behavior:smooth; padding-bottom:20px; }
+.testimonial-card { background:#fff; padding:35px; border-radius:16px; min-width:300px; box-shadow:0 15px 30px rgba(0,0,0,0.08); transition:0.3s; flex-shrink:0; }
+.testimonial-card:hover { transform:translateY(-8px);}
+.testimonial-card img { width:60px; height:60px; border-radius:50%; margin-bottom:15px; }
+.testimonial-card p { font-style:italic; color:#555; }
+.testimonial-card h4 { margin-top:10px; color:#4f46e5; font-weight:600; }
+
+/* Pricing */
+.pricing { display:flex; flex-wrap:wrap; justify-content:center; padding:100px 5%; gap:30px; }
+.pricing-card { background:#fff; padding:35px; border-radius:16px; flex:1 1 250px; max-width:320px; text-align:center; box-shadow:0 15px 30px rgba(0,0,0,0.08); transition:0.3s; }
+.pricing-card.popular { border:3px solid #4f46e5; transform:scale(1.05);}
+.pricing-card h3 { color:#4f46e5; margin-bottom:10px; }
+.pricing-card p { font-size:24px; margin:15px 0; font-weight:700; }
+.pricing-card ul { list-style:none; margin:20px 0; padding:0; }
+.pricing-card ul li { margin:10px 0; }
+.pricing-card button { padding:14px 28px; border:none; border-radius:12px; background:#4f46e5; color:#fff; cursor:pointer; font-weight:600; transition:0.3s; box-shadow:0 5px 20px rgba(79,70,229,0.3); }
+.pricing-card button:hover { background:#3730a3; transform:translateY(-3px); }
+
+/* Footer */
+footer { background:#1f2937; color:#fff; padding:50px 5%; }
+footer .footer-links { display:flex; flex-wrap:wrap; justify-content:space-between; margin-bottom:20px; }
+footer .footer-links div { margin:10px 0; }
+footer a { color:#9ca3af; transition:0.3s; }
+footer a:hover { color:#fff; }
+footer p { text-align:center; color:#9ca3af; margin-top:20px; }
+
+/* Scrollbar for testimonial */
+.testimonial-slider::-webkit-scrollbar { height:8px; }
+.testimonial-slider::-webkit-scrollbar-thumb { background:#4f46e5; border-radius:10px; }
+
+/* Responsive */
+@media(max-width:768px){
+    .features,.pricing{ flex-direction:column; align-items:center;}
+    header nav{ display:none;}
+    .hero h1{ font-size:2.8rem;}
+    .testimonial-slider{ flex-direction:column; align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">SaaSify</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+    <button class="cta-btn">Get Started</button>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="shape shape3"></div>
+    <h1>Transform Your Workflow with SaaSify</h1>
+    <p>All-in-one platform to manage your business efficiently. Collaborate seamlessly and boost productivity like never before.</p>
+    <div class="btn-group">
+        <button class="btn-primary">Get Started</button>
+        <button class="btn-secondary">Watch Demo</button>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+    <div class="feature-card"> <h3>Cloud-based & Secure</h3> <p>Access your data anytime, anywhere with top-level security.</p> </div>
+    <div class="feature-card"> <h3>Real-time Analytics</h3> <p>Make data-driven decisions with real-time reports and insights.</p> </div>
+    <div class="feature-card"> <h3>AI-powered Insights</h3> <p>Leverage AI to predict trends and optimize your business strategies.</p> </div>
+    <div class="feature-card"> <h3>Seamless Integrations</h3> <p>Connect with popular tools and platforms to streamline your workflow.</p> </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-slider">
+        <div class="testimonial-card">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User">
+            <p>"SaaSify has transformed the way our team collaborates. Highly recommended!"</p>
+            <h4>Jane Doe</h4>
+        </div>
+        <div class="testimonial-card">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+            <p>"The analytics and AI insights are a game-changer. Our productivity has doubled!"</p>
+            <h4>John Smith</h4>
+        </div>
+        <div class="testimonial-card">
+            <img src="https://randomuser.me/api/portraits/women/55.jpg" alt="User">
+            <p>"A beautifully designed platform with amazing features!"</p>
+            <h4>Mary Johnson</h4>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing">
+    <div class="pricing-card"> <h3>Basic</h3> <p>$19/mo</p> <ul><li>Up to 5 users</li><li>Basic analytics</li><li>Email support</li></ul> <button>Choose Plan</button> </div>
+    <div class="pricing-card popular"> <h3>Pro</h3> <p>$49/mo</p> <ul><li>Up to 25 users</li><li>Advanced analytics</li><li>Priority support</li></ul> <button>Choose Plan</button> </div>
+    <div class="pricing-card"> <h3>Enterprise</h3> <p>Custom</p> <ul><li>Unlimited users</li><li>Custom analytics</li><li>Dedicated support</li></ul> <button>Contact Sales</button> </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-links">
+        <div> <h4>Company</h4> <a href="#">About</a><br><a href="#">Careers</a><br><a href="#">Blog</a></div>
+        <div> <h4>Support</h4> <a href="#">Help Center</a><br><a href="#">Contact</a><br><a href="#">Privacy Policy</a></div>
+        <div> <h4>Follow Us</h4> <a href="#">Twitter</a><br><a href="#">LinkedIn</a><br><a href="#">GitHub</a></div>
+    </div>
+    <p>&copy; 2025 SaaSify. All Rights Reserved.</p>
+</footer>
+
+<script>
+// Fade-in on scroll for features
+const features = document.querySelectorAll('.feature-card');
+window.addEventListener('scroll', () => {
+    const triggerBottom = window.innerHeight / 5 * 4;
+    features.forEach(feature => {
+        const featureTop = feature.getBoundingClientRect().top;
+        if(featureTop < triggerBottom) { feature.classList.add('visible'); }
+    });
+});
+</script>
+
+</body>
+</html>
